@@ -1,74 +1,74 @@
-# SDR# Web — interfaz estilo SDRSharp para RTL-SDR sobre OpenWebRX+
+# SDR# Web — SDRSharp-style interface for RTL-SDR over OpenWebRX+
 
-Interfaz web completa estilo **SDRSharp (SDR#)** para una RTL-SDR, usando
-**OpenWebRX+ v1.2.x** como motor DSP en el servidor (no modifica el backend:
-habla con su mismo WebSocket `/ws/`).
+Complete web interface in the style of **SDRSharp (SDR#)** for an RTL-SDR, using
+**OpenWebRX+ v1.2.x** as the DSP engine on the server (it does not modify the backend:
+it talks to its same WebSocket `/ws/`).
 
 > Standalone single-file web UI imitating SDRSharp, powered by an
 > OpenWebRX+ backend (FFT + audio streaming over WebSocket).
 
-## Características
+## Features
 
-- ☑ Botón de arranque/parada, frecuencia grande editable (MHz o Hz + Enter)
-- ☑ **Flechas ◀ ▶ por dígito seleccionado** (clic en un dígito de la caja y
-  las flechas suben/bajan ese dígito, como en SDR#); rueda sobre un dígito =
-  ajustarlo; flechas ←/→ del teclado = un paso del dígito marcado
-- ☑ Espectro + cascada con zoom/paneo, rejilla de frecuencias y etiquetas
-- ☑ **Bordes del filtro visibles y arrastrables** sobre el espectro
-  (redimensionado simétrico, como en SDR#), con deslizadores de ancho y shift IF
-- ☑ Modos de audio: **WFM, BCFM estéreo, NFM, AM, SAM, USB, LSB, CW**
-  (incluye los canales HD/tipo 4 y estéreo/tipo 6 que la UI original usa para WFM)
-- ☑ Squelch, reducción de ruido, volumen, mute, **medidor VU de audio** y S-meter RF
-- ☑ Peak-hold, congelar imagen, lectura de frecuencia/nivel bajo el cursor,
-  ajuste a portadora (snap al pico), botón «Ir al pico»
-- ☑ Selector de paleta de cascada (SDR#, Incendio, Océano, Monocromo)
-- ☑ Paneles de banda/perfil SDR y **Gestor de frecuencias** con frecuencias
-  conocidas agrupadas (FM, aérea, marina, NOAA, radioaficionados, APT,
-  PMR446…) + marcadores del servidor, con filtro de búsqueda
-- ☑ **Búsqueda automática de señal (seek)** ▲/▼ con umbral de nivel
-- ☑ Memoria **A/B**, grabación de audio (WebM) con enlace de descarga
-- ☑ Reconexión con backoff exponencial (no dispara el anti-bot del servidor)
+- ☑ Start/stop button, large editable frequency (MHz or Hz + Enter)
+- ☑ **◀ ▶ arrows per selected digit** (click a digit in the box and
+  the arrows increase/decrease that digit, like in SDR#); mouse wheel over a digit =
+  adjust it; keyboard ←/→ arrows = one step of the selected digit
+- ☑ Spectrum + waterfall with zoom/pan, frequency grid, and labels
+- ☑ **Visible and draggable filter edges** on the spectrum
+  (symmetric resizing, like in SDR#), with bandwidth and IF shift sliders
+- ☑ Audio modes: **WFM, stereo BCFM, NFM, AM, SAM, USB, LSB, CW**
+  (includes the HD/type 4 and stereo/type 6 channels that the original UI uses for WFM)
+- ☑ Squelch, noise reduction, volume, mute, **audio VU meter**, and RF S-meter
+- ☑ Peak-hold, freeze display, frequency/level readout under the cursor,
+  snap to carrier (peak snap), "Go to peak" button
+- ☑ Waterfall palette selector (SDR#, Fire, Ocean, Monochrome)
+- ☑ SDR band/profile panels and **Frequency manager** with grouped
+  known frequencies (FM, aviation, marine, NOAA, amateur radio, APT,
+  PMR446…) + server markers, with search filter
+- ☑ **Automatic signal search (seek)** ▲/▼ with level threshold
+- ☑ **A/B** memory, audio recording (WebM) with download link
+- ☑ Reconnection with exponential backoff (does not trigger the server anti-bot)
 
-## Requisitos
+## Requirements
 
-- OpenWebRX+ 1.2.x sirviendo en el puerto 8073 con una RTL-SDR configurada
-  (perfiles con `center_freq`/`samp_rate`), `allow_center_freq_changes: true`
-  y —recomendado en redes de confianza— `bot_ban_enabled: false` en
-  `/var/lib/openwebrx/settings.json` (el anti-bot banea a los clientes que se
-  reconectan varias veces en pocos segundos; ver Notas).
+- OpenWebRX+ 1.2.x serving on port 8073 with an RTL-SDR configured
+  (profiles with `center_freq`/`samp_rate`), `allow_center_freq_changes: true`
+  and — recommended on trusted networks — `bot_ban_enabled: false` in
+  `/var/lib/openwebrx/settings.json` (the anti-bot bans clients that
+  reconnect several times within a few seconds; see Notes).
 
-## Instalación
+## Installation
 
 ```bash
-# copia el archivo a la carpeta de estáticos de OpenWebRX+ (ajusta la ruta)
+# copy the file to the OpenWebRX+ static folder (adjust the path)
 sudo cp sdrsharp.html /usr/lib/python3/dist-packages/htdocs/sdrsharp.html
 
-# o usa el instalador incluido:
-./install.sh /ruta/a/htdocs
+# or use the included installer:
+./install.sh /path/to/htdocs
 ```
 
-Después abre `http://<host>:8073/static/sdrsharp.html` (LAN, localhost o tu
-dirección Tailscale/VPN) y pulsa **▶ Iniciar receptor** (el navegador exige un
-clic para permitir el audio). Con **Ctrl+F5** fuerzas recarga sin caché.
+Then open `http://<host>:8073/static/sdrsharp.html` (LAN, localhost, or your
+Tailscale/VPN address) and press **▶ Start receiver** (the browser requires a
+click to allow audio). Use **Ctrl+F5** to force a cache-free reload.
 
-El acceso directo también queda disponible desde la interfaz original si
-instalas el plugin opcional `xdrtools` (ver `plugins/`): añade una barra de
-sintonía rápida con un botón «SDR# Web ↗». Es opcional; la página funciona sola.
+The direct shortcut is also available from the original interface if you install
+the optional `xdrtools` plugin (see `plugins/`): it adds a quick tuning bar
+with an "SDR# Web ↗" button. It is optional; the page works on its own.
 
-## Notas
+## Notes
 
-- **Anti-bot de OpenWebRX+**: con el valor por defecto (`bot_ban_enabled: true`)
-  el servidor banea 12 min a las IP que abren varias conexiones en <10 s. La
-  página usa backoff con límite para no dispararlo, pero en receptores
-  domésticos/LAN se recomienda desactivarlo.
-- **Clave mágica**: el servidor exige `magic_key` para recentrar la SDR
-  (`setfrequency`); por defecto es `memagic` y la página ya la envía. Si la
-  cambias en los ajustes del servidor, ponla también en la URL con `#key=...`.
-- Los modos IQ/DRM/DAB/HDR del servidor no producen audio por esta vía y por
-  eso no aparecen en el panel RADIO.
-- Funciona en navegadores modernos (Chrome/Firefox/Edge/Safari recientes).
+- **OpenWebRX+ anti-bot**: with the default value (`bot_ban_enabled: true`),
+  the server bans IPs for 12 min if they open several connections in <10 s. The
+  page uses capped backoff to avoid triggering it, but on home/LAN receivers
+  it is recommended to disable it.
+- **Magic key**: the server requires `magic_key` to recenter the SDR
+  (`setfrequency`); by default it is `memagic`, and the page already sends it. If
+  you change it in the server settings, also set it in the URL with `#key=...`.
+- The server's IQ/DRM/DAB/HDR modes do not produce audio through this path,
+  so they do not appear in the RADIO panel.
+- Works in modern browsers (recent Chrome/Firefox/Edge/Safari).
 
-## Licencia
+## License
 
-MIT — ver `LICENSE`. Proyecto independiente, no afiliado a SDRSharp ni a
+MIT — see `LICENSE`. Independent project, not affiliated with SDRSharp or
 OpenWebRX+.
