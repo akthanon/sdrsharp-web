@@ -1,0 +1,3 @@
+// Receiver plugins initialization para esta instalación.
+// Carga el plugin de barra de sintonía rápida (xdrtools).
+Plugins.load('xdrtools');
